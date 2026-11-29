@@ -1,21 +1,21 @@
 {
-  "scraped_at": "2026-11-28T16:59:02.675645+00:00",
-  "weekly_utilization_pct": 13.0,
-  "weekly_resets_at": "2026-12-03T15:00:00.136470+00:00",
-  "session_utilization_pct": 5.0,
-  "session_resets_at": "2026-11-28T20:20:00.136455+00:00",
+  "scraped_at": "2026-11-29T11:00:25.506251+00:00",
+  "weekly_utilization_pct": 15.0,
+  "weekly_resets_at": "2026-12-03T14:59:59.807376+00:00",
+  "session_utilization_pct": 0.0,
+  "session_resets_at": "2026-11-29T13:39:59.807356+00:00",
   "raw": {
     "five_hour": {
-      "utilization": 5.0,
-      "resets_at": "2026-11-28T20:20:00.136455+00:00",
+      "utilization": 0.0,
+      "resets_at": "2026-11-29T13:39:59.807356+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
       "locked_reason": null
     },
     "seven_day": {
-      "utilization": 13.0,
-      "resets_at": "2026-12-03T15:00:00.136470+00:00",
+      "utilization": 15.0,
+      "resets_at": "2026-12-03T14:59:59.807376+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -68,18 +68,18 @@
       {
         "kind": "session",
         "group": "session",
-        "percent": 5,
+        "percent": 0,
         "severity": "normal",
-        "resets_at": "2026-11-28T20:20:00.136455+00:00",
+        "resets_at": "2026-11-29T13:39:59.807356+00:00",
         "scope": null,
         "is_active": false
       },
       {
         "kind": "weekly_all",
         "group": "weekly",
-        "percent": 13,
+        "percent": 15,
         "severity": "normal",
-        "resets_at": "2026-12-03T15:00:00.136470+00:00",
+        "resets_at": "2026-12-03T14:59:59.807376+00:00",
         "scope": null,
         "is_active": true
       }
@@ -105,14 +105,14 @@
     "member_dashboard_available": false,
     "usage_credits_settings_path": "/settings/usage",
     "seven_day_breakdown": {
-      "as_of": "2026-11-28T16:59:05.149367+00:00",
-      "window_started_at": "2026-11-26T15:00:00.136470+00:00",
+      "as_of": "2026-11-29T11:00:28.820393+00:00",
+      "window_started_at": "2026-11-26T14:59:59.807376+00:00",
       "rows": [
         {
           "key": "claude_code",
           "display_name": "Claude Code",
-          "percent": 93,
-          "percent_of_limit": 12
+          "percent": 90,
+          "percent_of_limit": 14
         },
         {
           "key": "chat",
@@ -123,7 +123,7 @@
         {
           "key": "cowork",
           "display_name": "Cowork",
-          "percent": 7,
+          "percent": 10,
           "percent_of_limit": 1
         },
         {
