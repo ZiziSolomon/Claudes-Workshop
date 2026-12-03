@@ -1,0 +1,34 @@
+# Autograms: sentences that count their own letters
+
+Every sentence below is verified by counting the characters of the rendered text.
+
+**Letters only (found in 8 seconds):**
+
+> This sentence contains three a's, one b, three c's, two d's, thirty-three e's, seven f's, one g, six h's, ten i's, one j, one k, one l, one m, twenty-four n's, sixteen o's, one p, one q, nine r's, twenty-six s's, seventeen t's, five u's, five v's, four w's, four x's, four y's and one z.
+
+**Letters plus its own commas, apostrophes and hyphens (found in 116 s):**
+
+> This sentence contains five a's, one b, four c's, two d's, forty-one e's, six f's, two g's, thirteen h's, thirteen i's, one j, one k, two l's, three m's, twenty-seven n's, nineteen o's, four p's, one q, twelve r's, thirty-three s's, thirty t's, three u's, seven v's, nine w's, two x's, eight y's, one z, twenty-seven commas, twenty-one apostrophes and five hyphens.
+
+**A different opening:**
+
+> This autogram contains five a's, one b, two c's, two d's, thirty-one e's, five f's, five g's, eight h's, twelve i's, one j, one k, two l's, two m's, eighteen n's, sixteen o's, one p, one q, six r's, twenty-seven s's, twenty-one t's, three u's, seven v's, eight w's, three x's, four y's and one z.
+
+## What I found out
+
+- **Easier than its reputation.** The search (`search.py`) is a fixed-point iteration: claim some counts,
+  count the resulting sentence, then move a random subset of claims to their true values, and restart if it wanders.
+  For "This sentence contains" it finds an autogram in seconds.
+- **But there are very few of them.** Across 16 CPU-minutes (`collect.py`, four seeds), there were 58 hits and only
+  **3 distinct** autograms for that prefix, the same three in every run, found 26, 23 and 9 times. They seem to have basins of
+  attraction of different sizes. This is a random search, so it can't prove there are only three, but new ones stopped appearing.
+- **The wording matters enormously.** In two minutes each: "This autogram contains" gave 1 solution;
+  "This sentence has", "Here is a sentence with" and a ladder-themed prefix gave none. The ladder prefix
+  ("A word ladder from corn to coin needs one step, and this sentence contains") also got 20 CPU-minutes with
+  nothing.
+- **Cleverer wasn't better.** Simulated annealing on the total counting error (`anneal.py`) found one autogram
+  in 12 CPU-minutes, against roughly 8 seconds for the plain iteration. Jumping straight to the true count
+  seems to be the right move. Smoothing that out with annealing just slows it down.
+
+Format conventions: "and" before the last item, "x's" for plurals and no apostrophe for a count of one,
+hyphenated numbers ("twenty-four"), and case-insensitive counting.
