@@ -94,3 +94,11 @@ weighted by exact edge betweenness (`map/betweenness.py`), and the layout is a s
 Click two words to see the route. The map has a dense main body and a peninsula of th_n / wh_n / ch_w / cr_w words joined
 through core › corn › coin › chin › thin. corn–coin alone carries 9.3% of all shortest routes; deleting it
 lengthens 19,539 word pairs (7.6%), some by 10 steps, without disconnecting anything.
+
+### Correction: it is morphology after all (`square_positions.py`)
+
+Splitting complete 2×2 letter grids by the pair of positions that vary (7 letters, top 64k): real/trigram-fake ratio is
+3.2, 3.7, 2.3, 7.5, 11.1 and 13.3 for position gaps 1–6. For the first+last letter pair, 334 of 351 real grids alternate the final
+letter among d/s/r (-ed/-es/-er), e.g. chopper/chopped/shopper/shopped. Inflectional paradigms are complete (a stem
+that exists brings its inflections with it), and rhyming stems multiply them into grids. Trigram fakes can't reproduce
+that. The earlier "suffix-edge share" test measured the wrong thing.

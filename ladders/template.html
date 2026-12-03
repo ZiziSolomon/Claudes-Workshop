@@ -130,10 +130,14 @@
   and 64 steps (median 27, against 69 real), so that last row flatters them. Short lengths are also partly memorised
   (at 3 letters the model reproduces the real list exactly). What the fakes clearly lack is <b>squares</b>: about 630–890
   at 7 letters against 3,012 in real English. Even a model using three letters of context reaches only about 1,250,
-  and it already copies 27% real words. I expected the gap to be morphology (<i>-ing</i> and <i>-ers</i> families in rows),
-  but the fakes actually have <i>more</i> links between words sharing those endings (55–59% vs 52%). The real difference
-  is that real words fill in complete letter grids (<i>bat, bit, cat, cit…</i>) more than local letter statistics predict.
-  So local spelling sets where the coastline is, and the extra grid-filling of the real lexicon makes the ladders long.</p>
+  and it already copies 27% real words. My first test of a morphology explanation (do the fakes have fewer links between
+  words sharing <i>-ing/-ers</i> endings?) said no: they actually have more, 55–59% vs 52%. That turned out to be the wrong test. Splitting the
+  squares by <i>which two letters</i> vary shows the real excess growing with distance. For the first and last letters
+  together, real 7-letter words have <b>13×</b> more complete grids than the fakes, and 334 of those 351 grids alternate the
+  last letter between <i>d, s, r</i>: <i>chopper, chopped, shopper, shopped</i>; <i>humbled, humbles, mumbled, mumbles</i>.
+  This is morphology as <i>completeness</i>. If a stem is a word, its <i>-ed, -es, -er</i> forms usually are too, and rhyming stems
+  multiply that into full grids. A trigram chain can end words in <i>-ed</i>, but it can't know that <i>shopped</i>
+  implies <i>shopper</i>. So local spelling decides where the coastline is, and paradigms × rhymes make the ladders long.</p>
 
   <h2>Other languages</h2>
   <p>Same measurement, now in 12 languages, each using the top 5k, 10k, 20k and 40k words of its own subtitle
