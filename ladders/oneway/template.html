@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Way Through: word ladders with exactly one shortest solution</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1d1d; --ink2:#666; --rule:#dedbd3; --card:#fff;
+          --good:#0a7d1f; --off:#b3541e; --accent:#2370cd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#191919; --ink:#ececec; --ink2:#a0a0a0; --rule:#3a3a3a; --card:#232323;
+            --good:#4cc764; --off:#f18a59; --accent:#6aabf1; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--ink2); margin: 4px 0 20px; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+  button { font: inherit; font-size: 14px; border:1px solid var(--rule); background:var(--card);
+           color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button[aria-pressed="true"] { border-color: var(--ink); font-weight: 650; }
+  button:disabled { opacity: .4; cursor: default; }
+  .pnum { color: var(--ink2); font-size: 14px; min-width: 9ch; text-align:center; }
+  .ladder { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+  .rung { display:flex; align-items:center; gap:12px; }
+  .tiles { display:flex; gap:4px; }
+  .tile { width:42px; height:46px; display:grid; place-items:center; border:1.5px solid var(--rule);
+          border-radius:6px; background:var(--card); font:600 22px/1 ui-monospace,Menlo,monospace;
+          text-transform:uppercase; }
+  .tile.chg { border-color: var(--ink); }
+  .end .tile { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .empty .tile { border-style: dashed; }
+  .mark { font-size: 13px; color: var(--ink2); min-width: 120px; }
+  .mark.ok { color: var(--good); } .mark.off { color: var(--off); }
+  .stepno { width: 22px; text-align:right; color: var(--ink2); font-size: 12px; }
+  form { display:flex; gap:8px; margin: 16px 0 6px 34px; }
+  input { font: 600 20px ui-monospace,Menlo,monospace; text-transform: uppercase; width: 9ch;
+          padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--rule);
+          background: var(--card); color: var(--ink); letter-spacing: .1em; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .msg { min-height: 1.5em; margin-left: 34px; font-size: 14px; color: var(--ink2); }
+  .msg.win { color: var(--good); font-weight: 650; }
+  .msg.err { color: var(--off); }
+  .tools { margin: 10px 0 0 34px; display:flex; gap:8px; }
+  h2 { font-size: 16px; margin: 36px 0 6px; }
+  p, li { color: var(--ink); }
+  .small { font-size: 14px; color: var(--ink2); }
+  .bridges { font: 14px ui-monospace,Menlo,monospace; columns: 2; padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>One Way Through</h1>
+  <p class="sub">Change one letter at a time, and every step has to be a word. Each puzzle has
+  <b>exactly one</b> shortest route, and every word on it is a common one. Find it.</p>
+
+  <div class="bar">
+    <button id="len4" aria-pressed="true">4 letters</button>
+    <button id="len5" aria-pressed="false">5 letters</button>
+    <span style="flex:1"></span>
+    <button id="prev" aria-label="previous puzzle">‹</button>
+    <span class="pnum" id="pnum"></span>
+    <button id="next" aria-label="next puzzle">›</button>
+  </div>
+
+  <ol class="ladder" id="ladder"></ol>
+  <form id="f" autocomplete="off">
+    <input id="in" maxlength="5" aria-label="next word" spellcheck="false" autocapitalize="off">
+    <button type="submit">Add</button>
+  </form>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="tools">
+    <button id="undo">Undo</button>
+    <button id="hint">Hint</button>
+    <button id="reveal">Show the way</button>
+  </div>
+
+  <h2>How the marks work</h2>
+  <p class="small"><span style="color:var(--good)">on the way</span> means the word is on the one
+  shortest route. <span style="color:var(--off)">detour</span> means you can still reach the end
+  from here, just not in the steps you have left. Undo and try again.</p>
+
+  <h2>Why so many routes run through <i>corn › coin › chin › thin</i></h2>
+  <p class="small">A shortest route is only unique when there's a bottleneck: a single edge with nothing
+  next to it that does the same job. Among 4-letter words, the region around <i>c_rn</i> and <i>c_in</i> and
+  the region around <i>th_n</i> connect through only a few links, so any trip between them has to pass that way.
+  These are the edges that appear most often across all
+  __COUNT4__ unique-route puzzles I found among 4-letter words:</p>
+  <ol class="bridges" id="bridges"></ol>
+  <p class="small">The puzzles come from <code>generate.py</code>. Allowed words are the 30,000 most frequent
+  entries of the ENABLE list (ranked by OpenSubtitles frequency), minus names and slurs. The route words and
+  both ends come from the top 6,000. Uniqueness is checked against every allowed word, so there's no
+  obscure shortcut you're missing.</p>
+</main>
+<script>
+const D = __DATA__;
+const ALLOWED = { 4: new Set(D.allowed["4"]), 5: new Set(D.allowed["5"]) };
+const ADJ = {};
+function adj(n) {
+  if (ADJ[n]) return ADJ[n];
+  const B = new Map(), A = new Map();
+  for (const w of ALLOWED[n]) { A.set(w, []);
+    for (let i = 0; i < n; i++) { const k = w.slice(0,i) + "_" + w.slice(i+1);
+      if (!B.has(k)) B.set(k, []); B.get(k).push(w); } }
+  for (const b of B.values()) for (const a of b) for (const x of b) if (x !== a) A.get(a).push(x);
+  return ADJ[n] = A;
+}
+function distFrom(n, t) {
+  const A = adj(n), d = new Map([[t, 0]]), q = [t];
+  for (let i = 0; i < q.length; i++) for (const v of A.get(q[i])) if (!d.has(v)) { d.set(v, d.get(q[i]) + 1); q.push(v); }
+  return d;
+}
+const P = { 4: D.puzzles.filter(p => p[0].length === 4), 5: D.puzzles.filter(p => p[0].length === 5) };
+for (const n of [4,5]) P[n].sort((a,b) => a.length - b.length);
+let n = 4, idx = 0, cur, steps, dist, words, revealed;
+const $ = id => document.getElementById(id);
+const save = () => localStorage.setItem("oneway", JSON.stringify({n, idx}));
+try { const s = JSON.parse(localStorage.getItem("oneway")); if (s && P[s.n]?.[s.idx]) { n = s.n; idx = s.idx; } } catch {}
+
+function load() {
+  cur = P[n][idx]; steps = cur.length - 1; dist = distFrom(n, cur[cur.length - 1]);
+  words = [cur[0]]; revealed = false;
+  $("len4").setAttribute("aria-pressed", n === 4); $("len5").setAttribute("aria-pressed", n === 5);
+  $("pnum").textContent = `${idx + 1} / ${P[n].length}`;
+  $("prev").disabled = idx === 0; $("next").disabled = idx === P[n].length - 1;
+  $("in").maxLength = n; $("in").value = ""; msg(`${steps} steps from ${cur[0].toUpperCase()} to ${cur[steps].toUpperCase()}.`);
+  save(); draw(); $("in").focus();
+}
+function msg(t, cls = "") { const m = $("msg"); m.textContent = t; m.className = "msg " + cls; }
+function tiles(w, prev, cls) {
+  return `<div class="tiles">${[...w].map((c, i) => `<div class="tile${prev && prev[i] !== c ? " chg" : ""}">${c}</div>`).join("")}</div>`;
+}
+function draw() {
+  const L = $("ladder"); const target = cur[steps]; let h = "";
+  const done = words[words.length - 1] === target;
+  const body = done ? words.slice(1, -1) : words.slice(1);
+  h += `<li class="rung end"><span class="stepno"></span>${tiles(cur[0])}<span class="mark">start</span></li>`;
+  body.forEach((w, i) => {
+    const left = steps - (i + 1); const ok = dist.get(w) === left;
+    h += `<li class="rung"><span class="stepno">${i + 1}</span>${tiles(w, words[i])}<span class="mark ${ok ? "ok" : "off"}">${ok ? "on the way" : "detour"}</span></li>`;
+  });
+  for (let i = body.length; i < steps - 1; i++)
+    h += `<li class="rung empty"><span class="stepno">${i + 1}</span>${tiles(" ".repeat(n))}<span class="mark"></span></li>`;
+  h += `<li class="rung end"><span class="stepno">${done ? words.length - 1 : ""}</span>${tiles(target, done ? words[words.length - 2] : null)}<span class="mark">${done ? "reached" : "goal"}</span></li>`;
+  L.innerHTML = h;
+}
+function add(w) {
+  w = w.trim().toLowerCase(); const last = words[words.length - 1], target = cur[steps];
+  if (last === target) return msg("Already solved. Try the next one ›");
+  if (w.length !== n) return msg(`Words here have ${n} letters.`, "err");
+  let diff = 0; for (let i = 0; i < n; i++) diff += w[i] !== last[i];
+  if (diff !== 1) return msg(`${w.toUpperCase()} must differ from ${last.toUpperCase()} in exactly one letter.`, "err");
+  if (!ALLOWED[n].has(w)) return msg(`${w.toUpperCase()} isn't in the word list.`, "err");
+  if (words.includes(w)) return msg(`You've already used ${w.toUpperCase()}.`, "err");
+  words.push(w); $("in").value = ""; draw();
+  if (w === target) {
+    const used = words.length - 1;
+    if (used === steps && !revealed) msg(`Solved in ${steps}. That was the one way through.`, "win");
+    else if (used === steps) msg("That's the route.", "win");
+    else msg(`You got there in ${used}. The shortest takes ${steps}, and only one route does it. Undo to look for it.`);
+  } else {
+    const left = steps - (words.length - 1);
+    msg(dist.get(w) === left ? `On the way. ${left} to go.` :
+        `Detour: from ${w.toUpperCase()} the end is ${dist.get(w) ?? "∞"} steps away.`, dist.get(w) === left ? "" : "err");
+  }
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); add($("in").value); });
+$("undo").onclick = () => { if (words.length > 1) { words.pop(); draw(); msg("Undone."); } $("in").focus(); };
+$("hint").onclick = () => {
+  let k = 0; while (k < words.length && words[k] === cur[k]) k++;
+  if (k < words.length) return msg(`Your route leaves the way after ${cur[k-1].toUpperCase()}. Undo back to there.`);
+  const nx = cur[k], last = cur[k-1]; const pos = [...nx].findIndex((c, i) => c !== last[i]);
+  msg(`Next, change letter ${pos + 1} of ${last.toUpperCase()}.`); $("in").focus();
+};
+$("reveal").onclick = () => { revealed = true; words = cur.slice(); draw(); msg(cur.map(w => w.toUpperCase()).join(" › ")); };
+$("prev").onclick = () => { if (idx > 0) { idx--; load(); } };
+$("next").onclick = () => { if (idx < P[n].length - 1) { idx++; load(); } };
+$("len4").onclick = () => { n = 4; idx = 0; load(); };
+$("len5").onclick = () => { n = 5; idx = 0; load(); };
+$("bridges").innerHTML = D.bridges["4"].map(([a, b, c]) => `<li>${a} – ${b} <span class="small">(${c})</span></li>`).join("");
+load();
+</script>
+</body>
+</html>

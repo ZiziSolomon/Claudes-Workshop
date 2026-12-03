@@ -52,3 +52,16 @@ The cliques (triangles) explain roughly half of the gap. The rest comes from squ
 middle words between them), where the bucket-shuffled graph has 15. Word space is a Hamming grid,
 so neighbourhoods fill in locally instead of branching out like a tree. That keeps the graph near
 the percolation threshold and stretches its ladders.
+
+## One Way Through (`oneway/`)
+
+A playable spin-off: `oneway/index.html` has 40 word-ladder puzzles (24 four-letter, 16 five-letter),
+each with **exactly one** shortest solution. All route words are among the 6,000 most common, and
+uniqueness is checked against 30,000 allowed words. While you play, each rung is marked "on the way"
+or "detour", and there's a hint button.
+
+Finding these showed something on the side: unique shortest routes almost always pass through a
+bottleneck edge. Among 4-letter words, coin–corn, chin–coin and chin–thin each lie on 300+ of the
+2,247 unique-route pairs. `generate.py` finds the candidates, `select.py` picks a varied set
+(limiting reused edges and words), and `build.py` writes the page. `names.txt` and `blocklist.txt` are
+removed from the allowed words entirely, so they can't create hidden shortcuts.
