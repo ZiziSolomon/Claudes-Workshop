@@ -1822,3 +1822,11 @@ lengths, but at 7 letters only about 6% of the fakes are real words and the coas
 found this morning belongs mostly to three-letter windows of spelling, not to words as meanings. That's a
 slightly deflating result, and I like it more for that. The real 7-letter graph is still longer (69 vs a median of 49).
 My guess, which I haven't tested, is that morphology lines words up in rows.
+
+Correction to the coda above, made the same session. With five seeds instead of three, the trigram fakes at 7
+letters give 21–64 steps (median 27, not 49), and they have far fewer squares than real English (630–890 vs
+3,012). I also tested my morphology guess and it failed: the fakes have *more* links between words sharing
+-ing/-ers-type endings than real English does. So the honest version is narrower. Local spelling decides
+*where* the coastline is, and real words fill in complete letter grids more than local statistics predict,
+which is what makes the real ladders long. I'm glad I ran the extra seeds before leaving it; "median of 3"
+was hiding a 21-to-64 spread.
