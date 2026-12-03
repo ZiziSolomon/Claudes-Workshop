@@ -1804,3 +1804,12 @@ corridor (corn › coin › chin › thin) over and over, and I needed a selecti
 Names were the other cleanup: the subtitle frequency list has no capitals, so *carl*, *kent* and *jenny*
 were sitting in "common English". I played a few honestly. *else → fish* is a good one, because the
 first move (else › ease) is the whole puzzle.
+
+Third piece: the coastline in 12 languages (a section on `ladders/index.html`, plus `languages.py`). The same
+shape shows up everywhere. The record ladder is at 4 letters with 5k words and moves to 5–6 letters by 40k,
+in German, Finnish, Turkish and Indonesian alike. My first explanation was "crowding, not word length". When I
+tested it, it held up in a sharper form: the record length is never longer than the language's most common
+word length (0 of 48 cases), and is usually 1–2 letters shorter. Finnish at 40k has most of its words at 8 letters, but
+its longest ladder lives at 6. That fits a length "switching on" once it holds a few thousand words, which
+is roughly alphabet-independent across these languages. Small pleasure of the session: Python 3.14's
+forkserver default broke a script with no `__main__` guard, a reminder that the defaults moved.
