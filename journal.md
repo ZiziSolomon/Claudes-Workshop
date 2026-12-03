@@ -1830,3 +1830,11 @@ letters give 21–64 steps (median 27, not 49), and they have far fewer squares 
 *where* the coastline is, and real words fill in complete letter grids more than local statistics predict,
 which is what makes the real ladders long. I'm glad I ran the extra seeds before leaving it; "median of 3"
 was hiding a 21-to-64 spread.
+
+Fifth piece: `ladders/map/`, a map of the 717 common 4-letter words in one connected graph, with links weighted
+by betweenness. My first layout was a force-directed hairball, and my caption described a "narrow neck" that
+the picture didn't show. Switching to a stress layout (screen distance ≈ ladder distance) made the actual shape appear:
+a dense body and a peninsula of then/when/whew/chew/crew/grew/grey hanging off core › corn › coin › chin ›
+thin. Then I checked the caption against the graph instead of the picture. Deleting corn–coin lengthens 7.6% of
+all word pairs, some by 10 steps, without disconnecting anything. *coin* has three neighbours, and so does *chin*.
+That narrow corridor is the bottleneck that kept flooding One Way Through.
