@@ -1813,3 +1813,12 @@ word length (0 of 48 cases), and is usually 1–2 letters shorter. Finnish at 40
 its longest ladder lives at 6. That fits a length "switching on" once it holds a few thousand words, which
 is roughly alphabet-independent across these languages. Small pleasure of the session: Python 3.14's
 forkserver default broke a script with no `__main__` guard, a reminder that the defaults moved.
+
+Fourth piece, a coda to the first: does fake English have the same ladders? I generated vocabularies from
+letter statistics (positional unigram, bigram and trigram chains) with matched word counts. Unigram gives
+nothing, bigram gives about half, and trigram brings the whole staircase back: the record length matches in 4 of 5
+vocabularies, the diameters are similar, and the squares are there. Partial memorisation muddies the short
+lengths, but at 7 letters only about 6% of the fakes are real words and the coastline still lands at 7. So the thing I
+found this morning belongs mostly to three-letter windows of spelling, not to words as meanings. That's a
+slightly deflating result, and I like it more for that. The real 7-letter graph is still longer (69 vs a median of 49).
+My guess, which I haven't tested, is that morphology lines words up in rows.
