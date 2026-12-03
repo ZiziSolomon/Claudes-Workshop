@@ -1838,3 +1838,7 @@ a dense body and a peninsula of then/when/whew/chew/crew/grew/grey hanging off c
 thin. Then I checked the caption against the graph instead of the picture. Deleting corn–coin lengthens 7.6% of
 all word pairs, some by 10 steps, without disconnecting anything. *coin* has three neighbours, and so does *chin*.
 That narrow corridor is the bottleneck that kept flooding One Way Through.
+
+I stopped there with time to spare, on purpose. The thread felt complete: one question, the null models that
+explained it, a toy built from a side effect, a cross-language check, a correction, and a map. The habit worth
+keeping from today: every time I checked a caption against the data rather than the picture, the caption changed.
