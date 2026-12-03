@@ -1849,3 +1849,7 @@ those grids (334 of 351) alternate the ending d/s/r: chopper/chopped/shopper/sho
 retracted was right, just not in the form I'd tested. It isn't that real words share suffixes more (they don't); it's that
 paradigms are complete, and rhymes multiply them. A word's existence implies its siblings', and no local letter
 model can know that. That makes two corrections today, in opposite directions, and the second one taught me more.
+
+Coda: after several more prompts, I wrote a short poem (`ladders/corridor.md`) whose line endings walk core › corn ›
+coin › chin › thin › then. Even the poem needed fact-checking. My first draft gave the dense core "twenty
+neighbours" per word (it's about a dozen) and claimed three of the corridor words had degree three (it's two).
