@@ -52,6 +52,10 @@
   td.path { text-align: left; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
   details summary { cursor: pointer; color: var(--ink-2); }
   .note { color: var(--ink-2); font-size: 13px; }
+  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 22px; margin: 12px 0; }
+  .langs h3 { font-size: 13px; margin: 0 0 4px; font-weight: 600; }
+  .langs h3 span { color: var(--ink-2); font-weight: 400; }
+  .langs svg { width: 100%; height: auto; display: block; }
 </style>
 </head>
 <body>
@@ -105,6 +109,19 @@
   out like a tree. Edges keep getting spent on local redundancy, so the graph stays closer to the
   threshold than its edge count suggests, and its ladders stay long.</p>
 
+  <h2>Other languages</h2>
+  <p>Same measurement, now in 12 languages, each using the top 5k, 10k, 20k and 40k words of its own subtitle
+  frequency list. There's no dictionary filter here, so names and borrowed English words get in, and the
+  endpoints are messier than above. The shape is the same everywhere: short ladders at 3 letters, a peak in the
+  middle, islands at long lengths. The peak moves from about 4 letters to 5–6 as the vocabulary grows.
+  What surprised me is that it lands at nearly the same length in every language, even though German and
+  Finnish words average a full letter longer than English ones (8.0 vs 6.9 letters at 40k). The coastline
+  seems to depend on how crowded each length is, not on how long a typical word is.</p>
+  <div id="langs" class="langs"></div>
+  <p class="note">Each panel has one row per vocabulary size and one column per word length (3–12). The color
+  is the diameter, on the same scale as the big chart, and the dot marks the longest ladder in that row.
+  Hover over a cell for its value.</p>
+
   <details>
     <summary>Table: the longest ladder for each vocabulary size</summary>
     <table id="table"><thead><tr><th>K words</th><th>length</th><th>steps</th><th>giant</th><th>R</th><th class="path" style="text-align:left">from › to</th></tr></thead><tbody></tbody></table>
@@ -119,6 +136,7 @@
 <div id="tip" role="tooltip"></div>
 <script>
 const DATA = __DATA__;
+const LANG = __LANG__;
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("chart");
 const Ks = [...new Set(DATA.map(d => d.K))].sort((a,b)=>a-b);
@@ -231,7 +249,35 @@ function table() {
     return `<tr><td>${K.toLocaleString()}</td><td>${b.n}</td><td>${b.diam}</td><td>${(100*b.giant/b.N).toFixed(0)}%</td><td>${b.R.toFixed(2)}</td><td class="path">${b.path[0]} › ${b.path[b.path.length-1]}</td></tr>`;
   }).join("");
 }
-function render(){ draw(); legend(); }
+
+const LNAME = {en:"English",de:"German",es:"Spanish",fr:"French",it:"Italian",nl:"Dutch",pt:"Portuguese",
+               pl:"Polish",tr:"Turkish",fi:"Finnish",sv:"Swedish",id:"Indonesian"};
+function langs() {
+  const box = document.getElementById("langs"); box.innerHTML = "";
+  const by = {}; LANG.forEach(r => (by[r.lang] = by[r.lang] || []).push(r));
+  for (const [l, rows] of Object.entries(by)) {
+    const div = document.createElement("div");
+    const ml = rows[rows.length-1].meanlen;
+    div.innerHTML = `<h3>${LNAME[l] || l} <span>· avg ${ml.toFixed(1)} letters</span></h3>`;
+    const W2 = 220, lm = 30, tm = 2, cw2 = (W2 - lm) / 10, ch2 = 16, H2 = tm + rows.length * ch2 + 16;
+    const s2 = document.createElementNS(NS, "svg"); s2.setAttribute("viewBox", `0 0 ${W2} ${H2}`);
+    s2.setAttribute("role", "img"); s2.setAttribute("aria-label", `${LNAME[l]}: longest ladder by word length and vocabulary`);
+    rows.forEach((r, j) => {
+      const y = tm + j * ch2;
+      const t = el("text", {x: lm - 4, y: y + ch2/2 + 4, "text-anchor": "end", class: "lab", "font-size": 10}, s2);
+      t.textContent = (r.K/1000) + "k";
+      for (let n = 3; n <= 12; n++) {
+        const v = r.by_n[n] ?? 0, x = lm + (n-3) * cw2;
+        const rc = el("rect", {x, y, width: cw2, height: ch2, rx: 2, fill: color(Math.min(v, maxD)), class: "cell"}, s2);
+        const ti = el("title", {}, rc); ti.textContent = `${LNAME[l]}, top ${r.K/1000}k, ${n} letters: longest ladder ${v} steps`;
+        if (n === r.best_n) el("circle", {cx: x + cw2/2, cy: y + ch2/2, r: 3, class: "peak"}, s2);
+      }
+    });
+    [3, 6, 9, 12].forEach(n => { const t = el("text", {x: lm + (n-3)*cw2 + cw2/2, y: H2 - 3, "text-anchor": "middle", class: "lab", "font-size": 10}, s2); t.textContent = n; });
+    div.appendChild(s2); box.appendChild(div);
+  }
+}
+function render(){ draw(); legend(); langs(); }
 render(); table();
 const start = DATA.reduce((a,b)=> b.diam > a.diam ? b : a);
 pinned = start; showLadder(start);

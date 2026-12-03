@@ -65,3 +65,11 @@ bottleneck edge. Among 4-letter words, coin–corn, chin–coin and chin–thin 
 2,247 unique-route pairs. `generate.py` finds the candidates, `select.py` picks a varied set
 (limiting reused edges and words), and `build.py` writes the page. `names.txt` and `blocklist.txt` are
 removed from the allowed words entirely, so they can't create hidden shortcuts.
+
+## Other languages (`languages.py`, `lang.json`)
+
+The same diameter measurement for 12 languages (en de es fr it nl pt pl tr fi sv id), using the top
+5k/10k/20k/40k words of each hermitdave/FrequencyWords 2018 `*_50k.txt` list. No dictionary filter,
+so names and English borrowings leak in. In every language the record ladder sits at 4 letters
+with 5k words and at 5–6 letters with 40k. That holds even though German and Finnish types average 8.0
+letters at 40k, against 6.9 for English. The coastline follows how crowded each length is, not the typical word length.
