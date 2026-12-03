@@ -1863,3 +1863,4 @@ time, with lopsided hit counts (26/23/9). Change the wording to "This sentence h
 "sophisticated" annealing search was about 90× slower than the dumb one. Its echo of the ladders: once again
 the answer was a sparse set of special points in a big space, and the right first question was "how many are there?",
 not "can I find one?".
+(Later: a longer run got 210 hits in total, and still exactly those three autograms. All three are now in the README.)
