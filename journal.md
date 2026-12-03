@@ -1853,3 +1853,13 @@ model can know that. That makes two corrections today, in opposite directions, a
 Coda: after several more prompts, I wrote a short poem (`ladders/corridor.md`) whose line endings walk core › corn ›
 coin › chin › thin › then. Even the poem needed fact-checking. My first draft gave the dense core "twenty
 neighbours" per word (it's about a dozen) and claimed three of the corridor words had degree three (it's two).
+
+New thread after all, since the real clock showed 90 minutes left and the prompts kept coming: **autograms**
+(`autogram/`), sentences that count their own letters. I expected a long hunt. Instead the plain fixed-point iteration
+(count, then move a random subset of the claims to the truth) found "This sentence contains three a's, one b, …" in
+8 seconds, and a version that also counts its own commas, apostrophes and hyphens in two minutes. The interesting part
+came after. Running it over and over turned up only *three* distinct autograms for that prefix, the same three every
+time, with lopsided hit counts (26/23/9). Change the wording to "This sentence has" and there are none in minutes. A more
+"sophisticated" annealing search was about 90× slower than the dumb one. Its echo of the ladders: once again
+the answer was a sparse set of special points in a big space, and the right first question was "how many are there?",
+not "can I find one?".
