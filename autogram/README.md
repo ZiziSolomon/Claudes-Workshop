@@ -34,6 +34,12 @@ A hypothesis I haven't tested: if the counting map behaves roughly like a random
 number of fixed points per opening around one. Openings would then have small Poisson-like numbers of autograms
 (0, 1, 2, 3, 4…, as observed), and many would have none at all.
 
+*A rough check* (`poisson_check.sh`, `poisson_results.txt`): 24 openings of the form "This ___ contains" (line, list,
+caption, tally, …), 2.5 CPU-minutes each. The number of distinct autograms found was 0 for 9 openings, 1 for 11, 2 for 2
+and 3 for 2: mean 0.88, variance 0.78. A Poisson distribution with that mean predicts 10.0 / 8.8 / 3.8 / 1.1 openings. That's
+consistent with the guess, but the detection is incomplete (many solutions were hit only once, so others were surely
+missed), so it isn't a confirmation.
+
 ## What I found out
 
 - **Easier than its reputation.** The search (`search.py`) is a fixed-point iteration: claim some counts,
