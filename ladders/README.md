@@ -52,7 +52,3 @@ The cliques (triangles) explain roughly half of the gap. The rest comes from squ
 middle words between them), where the bucket-shuffled graph has 15. Word space is a Hamming grid,
 so neighbourhoods fill in locally instead of branching out like a tree. That keeps the graph near
 the percolation threshold and stretches its ladders.
-
-A loose scaling observation: the record diameters (21, 37, 49, 69) against their giant-component sizes
-(~425, ~260–1250, ~700, ~1800) don't fit any clean law. Diameter is an extreme value, so it's too
-noisy for that with grids this coarse.
