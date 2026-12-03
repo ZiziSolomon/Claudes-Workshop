@@ -86,3 +86,11 @@ What the fakes lack is squares: 630–890 at 7 letters vs 3,012 real (a 4-gram c
 already copying 27% real words). I guessed the gap was morphology, but the fakes actually have *more* edges
 between words sharing -ing/-ers/-ies/-les/-ed endings (55–59% vs 52%). Local spelling sets where the coastline is;
 the real lexicon's extra grid-filling makes the ladders long.
+
+## The bridges of four-letter English (`map/`)
+
+`map/index.html` is an interactive map of the 717 common 4-letter words in the largest connected group. Links are
+weighted by exact edge betweenness (`map/betweenness.py`), and the layout is a stress (SGD) layout computed in the browser.
+Click two words to see the route. The map has a dense main body and a peninsula of th_n / wh_n / ch_w / cr_w words joined
+through core › corn › coin › chin › thin. corn–coin alone carries 9.3% of all shortest routes; deleting it
+lengthens 19,539 word pairs (7.6%), some by 10 steps, without disconnecting anything.

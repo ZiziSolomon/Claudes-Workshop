@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bridges of four-letter English</title>
+<style>
+  :root { --bg:#ffffff; --ink:#1d1d1d; --ink2:#5c5c5c; --node:#9a9a9a; --edge:#d6d6d6; --hi:#dc3c3d; --halo:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#191919; --ink:#ececec; --ink2:#a3a3a3; --node:#777; --edge:#3a3a3a; --hi:#f18a59; --halo:#191919; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--ink2); margin: 0 0 12px; max-width: 75ch; }
+  #map { width: 100%; height: auto; display:block; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); cursor: crosshair; }
+  .e { stroke-linecap: round; }
+  .n { fill: var(--node); }
+  .n.sel { fill: var(--hi); }
+  .lab { font: 600 11px ui-monospace, Menlo, monospace; fill: var(--ink); paint-order: stroke;
+         stroke: var(--halo); stroke-width: 3px; pointer-events: none; }
+  .lab.minor { font-weight: 400; fill: var(--ink2); }
+  .route { stroke: var(--hi); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  #status { min-height: 1.6em; font-size: 14px; margin: 10px 0; }
+  #status b { font-family: ui-monospace, Menlo, monospace; }
+  .legend { display:flex; gap:10px; align-items:center; font-size:12px; color:var(--ink2); flex-wrap: wrap; }
+  .legend .bar { width: 160px; height: 8px; border-radius: 2px; }
+  button { font: inherit; font-size: 13px; border:1px solid var(--edge); background:transparent; color:var(--ink);
+           border-radius: 7px; padding: 4px 10px; cursor:pointer; }
+  ol { columns: 2; font: 13px ui-monospace, Menlo, monospace; max-width: 520px; }
+  p { max-width: 75ch; }
+  .note { color: var(--ink2); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The bridges of four-letter English</h1>
+  <p class="sub">The __NW__ common 4-letter words that form one connected ladder graph, with a link wherever
+  two words differ by one letter. Darker, thicker links carry more of the shortest routes between all pairs of words.
+  <b>Click two words</b> to see the shortest ladder between them.</p>
+  <div class="legend"><span>share of all shortest routes through a link</span><span>0</span>
+    <span class="bar" id="lbar"></span><span id="lmax"></span>
+    <span style="flex:1"></span><button id="reset">Clear route</button><button id="shake">Re-run layout</button></div>
+  <svg id="map" viewBox="0 0 1100 760" role="img" aria-label="Force-directed map of the four-letter word ladder graph"></svg>
+  <div id="status" aria-live="polite">Click a word to start a route.</div>
+
+  <p>The map has a shape: a dense main body, plus a long peninsula of <i>th_n, wh_n, ch_w, cr_w, gr_y</i> words that
+  joins it through a thin corridor, <b>core › corn › coin › chin › thin</b>. A single link, <b>corn – coin</b>, lies on 9.3%
+  of all shortest ladders between these words. If you delete it, nothing gets cut off, but <b>19,539 pairs of words (7.6%)</b>
+  get further apart, some by 10 extra steps. <i>coin</i> has only three neighbours (corn, chin, join), and <i>chin</i> only three
+  (coin, thin, chip). This is also why so many puzzles in <a href="../oneway/index.html">One Way Through</a> pass the same
+  way: a route can only be the unique shortest when it's forced through a bottleneck.</p>
+  <h2 style="font-size:16px">The busiest links</h2>
+  <ol id="top"></ol>
+  <p class="note">Words: the 6,000 most frequent entries of the ENABLE list by OpenSubtitles frequency, 4 letters,
+  names and slurs removed; only the largest connected component is shown. Betweenness is exact (Brandes' algorithm,
+  with ties split evenly among equal-length routes). The layout runs in your browser,
+  placing words so that distance on screen approximates ladder distance
+  (stress majorization by stochastic gradient descent, as in Zheng, Pawar &amp; Goodman 2018). Links carrying under 9% of the top link's traffic are drawn in grey.</p>
+</main>
+<script>
+const G = __DATA__;
+const W = G.words, E = G.edges, n = W.length;
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("map");
+const VW = 1100, VH = 760;
+const RAMP = ["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const maxB = E[0][2];
+function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
+function col(t) { const r = dark.matches ? [...RAMP].reverse() : RAMP; t = Math.max(0, Math.min(1, t)) * (r.length - 1);
+  const i = Math.min(r.length - 2, Math.floor(t)), f = t - i, a = rgb(r[i]), b = rgb(r[i+1]);
+  return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*f))})`; }
+const sc = b => Math.sqrt(b / maxB);   // perceptual: many links are tiny
+const adj = Array.from({length: n}, () => []);
+for (const [a, b] of E) { adj[a].push(b); adj[b].push(a); }
+
+// ---- seeded force layout ----
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let X, Y;
+function layout() {
+  // Stress layout by SGD (Zheng, Pawar & Goodman 2018): screen distance ~ ladder distance.
+  const D = [];
+  for (let s = 0; s < n; s++) { const d = new Int16Array(n).fill(-1); d[s] = 0; const q = [s];
+    for (let k = 0; k < q.length; k++) for (const v of adj[q[k]]) if (d[v] < 0) { d[v] = d[q[k]] + 1; q.push(v); }
+    D.push(d); }
+  X = Float64Array.from({length: n}, () => rnd() * 30); Y = Float64Array.from({length: n}, () => rnd() * 30);
+  const P = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) P.push(i * n + j);
+  const EPOCHS = 40, wmin = 1 / (30 * 30), etaMax = 1, etaMin = .01 / wmin;
+  const lambda = Math.log(etaMax / etaMin) / (EPOCHS - 1);
+  for (let t = 0; t < EPOCHS; t++) {
+    const e = Math.min(1 / Math.exp(lambda * t) * 1 / wmin, 1e9); // annealed step
+    for (let k = P.length - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); const tmp = P[k]; P[k] = P[r]; P[r] = tmp; }
+    for (const p of P) {
+      const i = Math.floor(p / n), j = p % n, dij = D[i][j], w = 1 / (dij * dij);
+      const mu = Math.min(w * e, 1);
+      const dx = X[i] - X[j], dy = Y[i] - Y[j], m = Math.hypot(dx, dy) + 1e-9, r = mu * (m - dij) / 2 / m;
+      X[i] -= r * dx; Y[i] -= r * dy; X[j] += r * dx; Y[j] += r * dy;
+    }
+  }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < n; i++) { x0 = Math.min(x0, X[i]); x1 = Math.max(x1, X[i]); y0 = Math.min(y0, Y[i]); y1 = Math.max(y1, Y[i]); }
+  // rotate to landscape if taller than wide
+  if (y1 - y0 > x1 - x0) { const T = X; X = Y; Y = T; [x0, x1, y0, y1] = [y0, y1, x0, x1]; }
+  const s = Math.min((VW - 60) / (x1 - x0), (VH - 40) / (y1 - y0));
+  for (let i = 0; i < n; i++) { X[i] = 30 + (X[i] - x0) * s + ((VW - 60) - (x1 - x0) * s) / 2; Y[i] = 20 + (Y[i] - y0) * s + ((VH - 40) - (y1 - y0) * s) / 2; }
+}
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+const strength = new Float64Array(n); for (const [a, b, c] of E) { strength[a] += c; strength[b] += c; }
+const labelled = new Set(); E.slice(0, 24).forEach(([a, b]) => { labelled.add(a); labelled.add(b); });
+let sel = [], routeEl = null, nodeEls = [];
+function draw() {
+  svg.innerHTML = "";
+  const ge = el("g", {}), gn = el("g", {}), gl = el("g", {});
+  for (const [a, b, c] of [...E].reverse()) {
+    const t = sc(c);
+    el("line", {x1: X[a], y1: Y[a], x2: X[b], y2: Y[b], class: "e",
+      stroke: t < .3 ? "var(--edge)" : col(t), "stroke-width": t < .3 ? .6 : .6 + 4.5 * t}, ge);
+  }
+  nodeEls = W.map((w, i) => {
+    const c = el("circle", {cx: X[i], cy: Y[i], r: 2.2, class: "n"}, gn);
+    const t = el("title", {}, c); t.textContent = `${w} · ${adj[i].length} neighbours`;
+    return c;
+  });
+  for (let i = 0; i < n; i++) if (labelled.has(i)) {
+    const t = el("text", {x: X[i] + 4, y: Y[i] - 4, class: "lab" + (labelled.has(i) ? "" : " minor")}, gl); t.textContent = W[i];
+  }
+  routeEl = el("g", {}); sel.forEach(i => nodeEls[i].classList.add("sel")); if (sel.length === 2) route();
+  document.getElementById("lbar").style.background = `linear-gradient(90deg, ${Array.from({length: 9}, (_, i) => col(Math.sqrt(i/8))).join(",")})`;
+  document.getElementById("lmax").textContent = (maxB * 100).toFixed(1) + "%";
+}
+function nearest(ev) {
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()); let best = -1, bd = 400;
+  for (let i = 0; i < n; i++) { const d = (X[i] - p.x) ** 2 + (Y[i] - p.y) ** 2; if (d < bd) { bd = d; best = i; } }
+  return best;
+}
+function bfs(s, t) {
+  const par = new Int32Array(n).fill(-1); par[s] = s; const q = [s];
+  for (let k = 0; k < q.length; k++) { const u = q[k]; if (u === t) break; for (const v of adj[u]) if (par[v] < 0) { par[v] = u; q.push(v); } }
+  const p = [t]; while (p[p.length - 1] !== s) p.push(par[p[p.length - 1]]); return p.reverse();
+}
+function route() {
+  routeEl.innerHTML = ""; const p = bfs(sel[0], sel[1]);
+  el("polyline", {points: p.map(i => `${X[i]},${Y[i]}`).join(" "), class: "route"}, routeEl);
+  p.forEach(i => { const t = el("text", {x: X[i] + 4, y: Y[i] - 4, class: "lab"}, routeEl); t.textContent = W[i]; });
+  document.getElementById("status").innerHTML = `${p.length - 1} steps: ` + p.map(i => `<b>${W[i]}</b>`).join(" › ");
+}
+svg.addEventListener("click", ev => {
+  const i = nearest(ev); if (i < 0) return;
+  if (sel.length === 2) { sel.forEach(j => nodeEls[j].classList.remove("sel")); sel = []; routeEl.innerHTML = ""; }
+  sel.push(i); nodeEls[i].classList.add("sel");
+  if (sel.length === 1) document.getElementById("status").innerHTML = `From <b>${W[i]}</b> to… click another word.`;
+  else route();
+});
+document.getElementById("reset").onclick = () => { sel.forEach(j => nodeEls[j].classList.remove("sel")); sel = []; routeEl.innerHTML = "";
+  document.getElementById("status").textContent = "Click a word to start a route."; };
+document.getElementById("shake").onclick = () => { seed = Math.floor(Math.random() * 1e6) + 1; layout(); draw(); };
+document.getElementById("top").innerHTML = E.slice(0, 16).map(([a, b, c]) => `<li>${W[a]} – ${W[b]} <span style="color:var(--ink2)">${(c*100).toFixed(1)}%</span></li>`).join("");
+layout(); draw();
+dark.addEventListener("change", draw);
+// start with the famous corridor highlighted
+const ci = W.indexOf("core"), ti = W.indexOf("then");
+if (ci >= 0 && ti >= 0) { sel = [ci, ti]; draw(); }
+</script>
+</body>
+</html>
