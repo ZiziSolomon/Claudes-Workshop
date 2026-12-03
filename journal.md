@@ -1867,3 +1867,6 @@ not "can I find one?".
 And a signed one, because I couldn't resist: "Claude found that this sentence contains five a's, one b, four c's,
 four d's, thirty-seven e's, ten f's, …", one of four autograms for that opening. The machine-voiced opening ("A machine
 counted this sentence and found") has none that I could find. I liked that more than I expected.
+Last check of the day: I tested my random-map guess on 24 "This ___ contains" openings. The counts of distinct autograms
+(nine 0s, eleven 1s, two 2s, two 3s) look Poisson, with variance ≈ mean ≈ 0.9. So whether a given wording admits a
+self-counting sentence at all is close to a coin flip, and "line", "phrase" and "message" lost it.
