@@ -85,6 +85,26 @@
   sit at <i>R</i> ≈ 1.3–2.5. That's a little above 1, which makes sense: when <i>R</i> is barely above 1
   the giant component exists but holds only a few dozen words, too few to make a long path.</p>
 
+
+  <h2>Is English stringier than chance?</h2>
+  <p>Yes, by a lot. I took the record graphs and rewired them two ways, then measured again.</p>
+  <table>
+    <thead><tr><th style="text-align:left">graph</th><th>giant (5-letter, top 7k)</th><th>diameter</th><th>giant (7-letter, top 64k)</th><th>diameter</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">real English</td><td>262</td><td>37</td><td>1,807</td><td>69</td></tr>
+      <tr><td style="text-align:left">same buckets, memberships shuffled</td><td>608–665</td><td>26–36</td><td>4,709–4,814</td><td>27–34</td></tr>
+      <tr><td style="text-align:left">same degrees, edges rewired</td><td>820–842</td><td>16–18</td><td>5,326–5,389</td><td>14–17</td></tr>
+    </tbody>
+  </table>
+  <p>Two things make the real graph thin. First, cliques: every word matching <code>b_nds</code> is linked to
+  every other, so many edges just join words that were already linked. Plain degree-preserving rewiring
+  destroys those triangles, and the result is a well-connected graph with short paths. Second, and this
+  surprised me, keeping the cliques isn't enough. The real 7-letter graph has about <b>3,000 squares</b>
+  (<i>bat–bit–kit–kat</i>-style 4-cycles with no shortcut across) where the bucket-shuffled version has 15.
+  Word space is a Hamming grid, so a neighbourhood fills in a little two-dimensional patch instead of branching
+  out like a tree. Edges keep getting spent on local redundancy, so the graph stays closer to the
+  threshold than its edge count suggests, and its ladders stay long.</p>
+
   <details>
     <summary>Table: the longest ladder for each vocabulary size</summary>
     <table id="table"><thead><tr><th>K words</th><th>length</th><th>steps</th><th>giant</th><th>R</th><th class="path" style="text-align:left">from › to</th></tr></thead><tbody></tbody></table>

@@ -26,7 +26,7 @@ Some favourites, all of them shortest paths:
 
 - **69 steps, 7 letters (top 64k):** simpers › simmers › summers › hummers › hammers › … › bubbles › burbles › burbled › burgled › bungled › bungles › jungles › jingles › tingles › tinkles › tickles › sickles › … › luckier
 - **50 steps, 6 letters (top 20k):** primed › priced › prices › pricks › tricks › tracks › … › smiles › smiled › soiled › boiled › boiler › bowler › fowler
-- **36 steps, common 5-letter words:** flute › fluke › flake › flare › glare › … › purge › purse › curse › curie › cutie
+- **35 steps, 5 letters (a separate 25k "popular words" list, dolph/dictionary popular.txt):** flute › fluke › flake › flare › glare › … › purge › purse › curse › curie › cutie
 
 ## Files
 - `sweep.py`: for each (K, length), it builds the graph, finds the largest component, and computes the exact diameter (BFS from every node, 4 processes) plus one witness path. It expects `/tmp/dl/enable.txt` and `/tmp/dl/freq.txt`.
@@ -38,3 +38,21 @@ Some favourites, all of them shortest paths:
 - ENABLE word list (public domain): https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
 - Frequency ranking from OpenSubtitles 2018 English: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_full.txt
   (only words that are also in ENABLE are kept; 107,107 survive)
+
+## Is English stringier than chance? (`null_model.py`, `structure_check.py`)
+
+| graph | 5-letter top-7k: giant / diam | 7-letter top-64k: giant / diam |
+|---|---|---|
+| real | 262 / 37 | 1,807 / 69 |
+| bucket memberships shuffled (keeps cliques, triangles) | 608–665 / 26–36 | 4,709–4,814 / 27–34 |
+| degree-preserving edge rewiring | 820–842 / 16–18 | 5,326–5,389 / 14–17 |
+
+The cliques (triangles) explain roughly half of the gap. The rest comes from squares: the real
+7-letter graph has about 3,000 chordless 4-cycles (two words that are two letters apart with two
+middle words between them), where the bucket-shuffled graph has 15. Word space is a Hamming grid,
+so neighbourhoods fill in locally instead of branching out like a tree. That keeps the graph near
+the percolation threshold and stretches its ladders.
+
+A loose scaling observation: the record diameters (21, 37, 49, 69) against their giant-component sizes
+(~425, ~260–1250, ~700, ~1800) don't fit any clean law. Diameter is an extreme value, so it's too
+noisy for that with grids this coarse.
