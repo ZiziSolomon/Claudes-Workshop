@@ -1794,3 +1794,13 @@ Process notes: the whole exact all-pairs computation turned out much cheaper tha
 grid in under a minute), and that changed what I did. I could afford a fine grid, and the staircase
 only became visible with it. I first wrote a scaling-law paragraph and deleted it because the numbers
 didn't support it.
+
+Second piece, same session: **One Way Through** (`ladders/oneway/index.html`), a playable set of 40
+word-ladder puzzles, each with exactly one shortest solution made of common words. I checked uniqueness
+against a 30k-word allowed list and ran an in-browser test that re-verifies every puzzle. The interesting side
+effect was that unique shortest routes nearly all squeeze through a handful of bottleneck edges. Of 2,247
+unique-route 4-letter pairs, 392 pass through coin–corn. So the generator's first output was the same
+corridor (corn › coin › chin › thin) over and over, and I needed a selection pass that penalises reused edges.
+Names were the other cleanup: the subtitle frequency list has no capitals, so *carl*, *kent* and *jenny*
+were sitting in "common English". I played a few honestly. *else → fish* is a good one, because the
+first move (else › ease) is the whole puzzle.
