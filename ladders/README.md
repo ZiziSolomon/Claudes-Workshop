@@ -1,0 +1,40 @@
+# The longest word ladder lives at the coastline
+
+Open `index.html` to see the interactive heatmap.
+
+**Question:** in the word-ladder graph (words are nodes, and two words are linked if they differ
+in exactly one letter), where are the longest ladders that can't be shortened? I mean the
+**diameter** of the graph's largest connected component, and how it depends on word length and
+vocabulary size.
+
+**Answer:** at the "coastline", the word length where the graph has *only just* become one connected
+piece. Short words connect so densely that every ladder is short. Long words are islands. As the
+vocabulary grows, the coastline moves to longer words, and the record ladder moves with it:
+
+| vocabulary (top-K words) | record length | record steps |
+|---|---|---|
+| 2k – 5k   | 4 letters | 18–21 |
+| 5.5k – 15k | 5 letters | 25–41 |
+| 15k – 60k | 6 letters | 34–49 |
+| 64k – 76k | 7 letters | 57–69 |
+
+Each switch happens when the next length's graph is about 15% connected (largest component / all
+words). In terms of a clique-aware branching ratio R, the records sit at R ≈ 1.3–2.5, just above the
+percolation threshold at R = 1.
+
+Some favourites, all of them shortest paths:
+
+- **69 steps, 7 letters (top 64k):** simpers › simmers › summers › hummers › hammers › … › bubbles › burbles › burbled › burgled › bungled › bungles › jungles › jingles › tingles › tinkles › tickles › sickles › … › luckier
+- **50 steps, 6 letters (top 20k):** primed › priced › prices › pricks › tricks › tracks › … › smiles › smiled › soiled › boiled › boiler › bowler › fowler
+- **36 steps, common 5-letter words:** flute › fluke › flake › flare › glare › … › purge › purse › curse › curie › cutie
+
+## Files
+- `sweep.py`: for each (K, length), it builds the graph, finds the largest component, and computes the exact diameter (BFS from every node, 4 processes) plus one witness path. It expects `/tmp/dl/enable.txt` and `/tmp/dl/freq.txt`.
+- `branching_sweep.py`: the branching ratio R for the same grid.
+- `data.json`: the merged results (48 log-spaced K values from 2,000 to 107,107, lengths 3–10).
+- `template.html` + `build.py`: these generate `index.html`.
+
+## Data
+- ENABLE word list (public domain): https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt
+- Frequency ranking from OpenSubtitles 2018 English: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_full.txt
+  (only words that are also in ENABLE are kept; 107,107 survive)
