@@ -14,6 +14,12 @@ Every sentence below is verified by counting the characters of the rendered text
 
 > This autogram contains five a's, one b, two c's, two d's, thirty-one e's, five f's, five g's, eight h's, twelve i's, one j, one k, two l's, two m's, eighteen n's, sixteen o's, one p, one q, six r's, twenty-seven s's, twenty-one t's, three u's, seven v's, eight w's, three x's, four y's and one z.
 
+**The three autograms for "This sentence contains"**, with how often the search landed on each (out of 152 hits in the long run):
+
+- (74×) This sentence contains three a's, one b, three c's, two d's, thirty-five e's, six f's, two g's, seven h's, eleven i's, one j, one k, two l's, one m, twenty-two n's, fifteen o's, one p, one q, five r's, twenty-six s's, twenty-one t's, one u, seven v's, eight w's, three x's, five y's and one z.
+- (48×) This sentence contains three a's, one b, three c's, two d's, thirty-one e's, five f's, two g's, six h's, eleven i's, one j, one k, two l's, one m, twenty-one n's, sixteen o's, one p, one q, five r's, twenty-seven s's, twenty t's, two u's, six v's, eight w's, four x's, five y's and one z.
+- (30×) This sentence contains three a's, one b, three c's, two d's, thirty-three e's, seven f's, one g, six h's, ten i's, one j, one k, one l, one m, twenty-four n's, sixteen o's, one p, one q, nine r's, twenty-six s's, seventeen t's, five u's, five v's, four w's, four x's, four y's and one z.
+
 ## What I found out
 
 - **Easier than its reputation.** The search (`search.py`) is a fixed-point iteration: claim some counts,
