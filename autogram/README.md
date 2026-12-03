@@ -19,9 +19,11 @@ Every sentence below is verified by counting the characters of the rendered text
 - **Easier than its reputation.** The search (`search.py`) is a fixed-point iteration: claim some counts,
   count the resulting sentence, then move a random subset of claims to their true values, and restart if it wanders.
   For "This sentence contains" it finds an autogram in seconds.
-- **But there are very few of them.** Across 16 CPU-minutes (`collect.py`, four seeds), there were 58 hits and only
-  **3 distinct** autograms for that prefix, the same three in every run, found 26, 23 and 9 times. They seem to have basins of
-  attraction of different sizes. This is a random search, so it can't prove there are only three, but new ones stopped appearing.
+- **But there are very few of them.** Across 56 CPU-minutes (`collect.py`, eight seeds), there were 210 hits and only
+  **3 distinct** autograms for that prefix, the same three in every run, found 100, 71 and 39 times. They seem to have basins of
+  attraction of different sizes. This is a random search, so it can't prove there are only three, but nothing new
+  turned up after the first few minutes. An exact count looks out of reach: ten letters (a b c d j k m p q z) never
+  occur in number words, so their counts are fixed, but the other 16 interact.
 - **The wording matters enormously.** In two minutes each: "This autogram contains" gave 1 solution;
   "This sentence has", "Here is a sentence with" and a ladder-themed prefix gave none. The ladder prefix
   ("A word ladder from corn to coin needs one step, and this sentence contains") also got 20 CPU-minutes with
