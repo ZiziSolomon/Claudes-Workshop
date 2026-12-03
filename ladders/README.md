@@ -74,3 +74,11 @@ so names and English borrowings leak in. In every language the record ladder sit
 with 5k words and at 5–6 letters with 40k. That holds even though German and Finnish types average 8.0
 letters at 40k, against 6.9 for English. The record length is never longer than the most common word length
 (0 of 48 cases) and is usually 1–2 letters shorter. A length becomes the coastline once it holds a few thousand words.
+
+## Fake English (`fake_english.py`)
+
+These are vocabularies with the same number of words per length, generated from letter statistics fitted to the real words.
+Independent positional letters give almost no edges. A positional bigram chain gives about half the real graph. A positional
+trigram chain reproduces the staircase: the record length is 4/4, 5/5, 6/5, 6/6, 7/7 (real/fake) at K = 3k, 7k, 15k, 30k, 64k,
+with similar diameters (69 vs a median of 49 at 7 letters). Caveat: trigram models partly memorise short words (3 letters
+exactly, about 25% real words at 5 letters), but at 7 letters only about 6% of fakes are real words and the coastline holds.

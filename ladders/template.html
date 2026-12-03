@@ -109,6 +109,29 @@
   out like a tree. Edges keep getting spent on local redundancy, so the graph stays closer to the
   threshold than its edge count suggests, and its ladders stay long.</p>
 
+  <h2>Fake English gets most of the way</h2>
+  <p>Do the long ladders need real words at all? I generated fake vocabularies with exactly as many words per
+  length as the real ones, drawn from letter statistics fitted to the real words of that length. Letters
+  drawn independently by position give almost no links (a 7-letter giant component of 5 strings). Making each letter
+  depend on the previous one gets about half the real graph. Making it depend on the previous <i>two</i> (a trigram
+  chain) comes close: at 5 letters the fake graph has ladders as long as the real one (36–50 steps vs 37) and as
+  many squares, and the whole staircase reappears.</p>
+  <table>
+    <thead><tr><th>top K</th><th>record length (real)</th><th>record length (trigram fake)</th><th>record steps real / fake (median of 3)</th></tr></thead>
+    <tbody>
+      <tr><td>3,055</td><td>4</td><td>4</td><td>21 / 19</td></tr>
+      <tr><td>7,125</td><td>5</td><td>5</td><td>37 / 36</td></tr>
+      <tr><td>15,269</td><td>6</td><td>5</td><td>49 / 37</td></tr>
+      <tr><td>30,066</td><td>6</td><td>6</td><td>34 / 43</td></tr>
+      <tr><td>64,435</td><td>7</td><td>7</td><td>69 / 49</td></tr>
+    </tbody>
+  </table>
+  <p>One caveat is fair: at short lengths a trigram model partly memorises (at 3 letters it reproduces the real
+  list exactly, and at 5 letters about a quarter of the fakes are real words). At 7 letters only about 6% of the fakes are real,
+  and the coastline still lands at 7. So the coastline belongs to spelling, specifically to three-letter windows,
+  more than to meaning. The real 7-letter ladders are still a bit longer than the fakes, and the leftover
+  is presumably morphology: families like <i>-ing</i> and <i>-ers</i> lined up in rows.</p>
+
   <h2>Other languages</h2>
   <p>Same measurement, now in 12 languages, each using the top 5k, 10k, 20k and 40k words of its own subtitle
   frequency list. There's no dictionary filter here, so names and borrowed English words get in, and the
