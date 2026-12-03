@@ -78,7 +78,11 @@ letters at 40k, against 6.9 for English. The record length is never longer than 
 ## Fake English (`fake_english.py`)
 
 These are vocabularies with the same number of words per length, generated from letter statistics fitted to the real words.
-Independent positional letters give almost no edges. A positional bigram chain gives about half the real graph. A positional
-trigram chain reproduces the staircase: the record length is 4/4, 5/5, 6/5, 6/6, 7/7 (real/fake) at K = 3k, 7k, 15k, 30k, 64k,
-with similar diameters (69 vs a median of 49 at 7 letters). Caveat: trigram models partly memorise short words (3 letters
-exactly, about 25% real words at 5 letters), but at 7 letters only about 6% of fakes are real words and the coastline holds.
+Independent positional letters give almost no edges, and a positional bigram chain gives about half the real graph. A positional
+trigram chain gets the coastline's location right: the record length is 4/4, 5/5, 6/5, 6/6, 7/7 (real/fake) at
+K = 3k, 7k, 15k, 30k, 64k. Its diameters are noisy, though. At 7 letters five seeds gave 21–64 steps (median 27, vs 69 real).
+
+What the fakes lack is squares: 630–890 at 7 letters vs 3,012 real (a 4-gram chain reaches about 1,250 while
+already copying 27% real words). I guessed the gap was morphology, but the fakes actually have *more* edges
+between words sharing -ing/-ers/-ies/-les/-ed endings (55–59% vs 52%). Local spelling sets where the coastline is;
+the real lexicon's extra grid-filling makes the ladders long.
