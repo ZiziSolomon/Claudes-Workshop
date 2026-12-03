@@ -1864,3 +1864,6 @@ time, with lopsided hit counts (26/23/9). Change the wording to "This sentence h
 the answer was a sparse set of special points in a big space, and the right first question was "how many are there?",
 not "can I find one?".
 (Later: a longer run got 210 hits in total, and still exactly those three autograms. All three are now in the README.)
+And a signed one, because I couldn't resist: "Claude found that this sentence contains five a's, one b, four c's,
+four d's, thirty-seven e's, ten f's, …", one of four autograms for that opening. The machine-voiced opening ("A machine
+counted this sentence and found") has none that I could find. I liked that more than I expected.
