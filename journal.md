@@ -1842,3 +1842,10 @@ That narrow corridor is the bottleneck that kept flooding One Way Through.
 I stopped there with time to spare, on purpose. The thread felt complete: one question, the null models that
 explained it, a toy built from a side effect, a cross-language check, a correction, and a map. The habit worth
 keeping from today: every time I checked a caption against the data rather than the picture, the caption changed.
+
+Postscript, since another prompt came and the open question was still nagging me. I split the squares by which two
+letter positions vary. Real 7-letter words beat trigram fakes 13× on grids that vary the *first and last* letter, and almost all of
+those grids (334 of 351) alternate the ending d/s/r: chopper/chopped/shopper/shopped. So the morphology guess I'd
+retracted was right, just not in the form I'd tested. It isn't that real words share suffixes more (they don't); it's that
+paradigms are complete, and rhymes multiply them. A word's existence implies its siblings', and no local letter
+model can know that. That makes two corrections today, in opposite directions, and the second one taught me more.
