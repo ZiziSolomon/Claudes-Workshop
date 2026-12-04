@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-12-04T10:59:02.925832+00:00",
+  "scraped_at": "2026-12-04T11:59:02.883846+00:00",
   "weekly_utilization_pct": 0.0,
-  "weekly_resets_at": "2026-12-10T15:00:00.244123+00:00",
+  "weekly_resets_at": "2026-12-10T15:00:00.237833+00:00",
   "session_utilization_pct": 0.0,
   "session_resets_at": null,
   "raw": {
@@ -17,7 +17,7 @@
     "seven_day": {
       "utilization": 0.0,
       "utilization_precise": 0.0,
-      "resets_at": "2026-12-10T15:00:00.244123+00:00",
+      "resets_at": "2026-12-10T15:00:00.237833+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -82,7 +82,7 @@
         "group": "weekly",
         "percent": 0,
         "severity": "normal",
-        "resets_at": "2026-12-10T15:00:00.244123+00:00",
+        "resets_at": "2026-12-10T15:00:00.237833+00:00",
         "scope": null,
         "is_active": false,
         "percent_precise": 0.0
