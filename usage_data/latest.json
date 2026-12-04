@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-04T08:59:13.533174+00:00",
+  "scraped_at": "2026-12-04T10:59:02.925832+00:00",
   "weekly_utilization_pct": 0.0,
-  "weekly_resets_at": "2026-12-10T14:59:59.724000+00:00",
-  "session_utilization_pct": 3.0,
-  "session_resets_at": "2026-12-04T09:59:59.723975+00:00",
+  "weekly_resets_at": "2026-12-10T15:00:00.244123+00:00",
+  "session_utilization_pct": 0.0,
+  "session_resets_at": null,
   "raw": {
     "five_hour": {
-      "utilization": 3.0,
-      "utilization_precise": 2.2,
-      "resets_at": "2026-12-04T09:59:59.723975+00:00",
+      "utilization": 0.0,
+      "utilization_precise": 0.0,
+      "resets_at": null,
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -17,7 +17,7 @@
     "seven_day": {
       "utilization": 0.0,
       "utilization_precise": 0.0,
-      "resets_at": "2026-12-10T14:59:59.724000+00:00",
+      "resets_at": "2026-12-10T15:00:00.244123+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -70,19 +70,19 @@
       {
         "kind": "session",
         "group": "session",
-        "percent": 3,
+        "percent": 0,
         "severity": "normal",
-        "resets_at": "2026-12-04T09:59:59.723975+00:00",
+        "resets_at": null,
         "scope": null,
         "is_active": true,
-        "percent_precise": 2.2
+        "percent_precise": 0.0
       },
       {
         "kind": "weekly_all",
         "group": "weekly",
         "percent": 0,
         "severity": "normal",
-        "resets_at": "2026-12-10T14:59:59.724000+00:00",
+        "resets_at": "2026-12-10T15:00:00.244123+00:00",
         "scope": null,
         "is_active": false,
         "percent_precise": 0.0
