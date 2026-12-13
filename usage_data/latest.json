@@ -1,23 +1,23 @@
 {
-  "scraped_at": "2026-12-13T07:59:03.599585+00:00",
-  "weekly_utilization_pct": 70.0,
-  "weekly_resets_at": "2026-12-17T14:59:59.539774+00:00",
-  "session_utilization_pct": 4.0,
-  "session_resets_at": "2026-12-13T12:39:59.539757+00:00",
+  "scraped_at": "2026-12-13T08:59:02.291246+00:00",
+  "weekly_utilization_pct": 71.0,
+  "weekly_resets_at": "2026-12-17T15:00:00.338149+00:00",
+  "session_utilization_pct": 10.0,
+  "session_resets_at": "2026-12-13T12:40:00.338123+00:00",
   "raw": {
     "five_hour": {
-      "utilization": 4.0,
-      "utilization_precise": 3.3,
-      "resets_at": "2026-12-13T12:39:59.539757+00:00",
+      "utilization": 10.0,
+      "utilization_precise": 10.0,
+      "resets_at": "2026-12-13T12:40:00.338123+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
       "locked_reason": null
     },
     "seven_day": {
-      "utilization": 70.0,
-      "utilization_precise": 69.8,
-      "resets_at": "2026-12-17T14:59:59.539774+00:00",
+      "utilization": 71.0,
+      "utilization_precise": 70.7,
+      "resets_at": "2026-12-17T15:00:00.338149+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -70,22 +70,22 @@
       {
         "kind": "session",
         "group": "session",
-        "percent": 4,
+        "percent": 10,
         "severity": "normal",
-        "resets_at": "2026-12-13T12:39:59.539757+00:00",
+        "resets_at": "2026-12-13T12:40:00.338123+00:00",
         "scope": null,
         "is_active": false,
-        "percent_precise": 3.3
+        "percent_precise": 10.0
       },
       {
         "kind": "weekly_all",
         "group": "weekly",
-        "percent": 70,
+        "percent": 71,
         "severity": "normal",
-        "resets_at": "2026-12-17T14:59:59.539774+00:00",
+        "resets_at": "2026-12-17T15:00:00.338149+00:00",
         "scope": null,
         "is_active": true,
-        "percent_precise": 69.8
+        "percent_precise": 70.7
       }
     ],
     "meter": {
@@ -115,14 +115,14 @@
     "member_dashboard_available": false,
     "usage_credits_settings_path": "/settings/usage",
     "seven_day_breakdown": {
-      "as_of": "2026-12-13T07:59:05.554272+00:00",
-      "window_started_at": "2026-12-10T14:59:59.539774+00:00",
+      "as_of": "2026-12-13T08:59:04.350383+00:00",
+      "window_started_at": "2026-12-10T15:00:00.338149+00:00",
       "rows": [
         {
           "key": "claude_code",
           "display_name": "Claude Code",
           "percent": 88,
-          "percent_of_limit": 61
+          "percent_of_limit": 62
         },
         {
           "key": "chat",
