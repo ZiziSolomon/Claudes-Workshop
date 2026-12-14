@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-12-14T12:59:02.130268+00:00",
+  "scraped_at": "2026-12-14T13:59:02.388381+00:00",
   "weekly_utilization_pct": 80.0,
-  "weekly_resets_at": "2026-12-17T15:00:00.184097+00:00",
+  "weekly_resets_at": "2026-12-17T14:59:59.514518+00:00",
   "session_utilization_pct": 0.0,
   "session_resets_at": null,
   "raw": {
@@ -17,7 +17,7 @@
     "seven_day": {
       "utilization": 80.0,
       "utilization_precise": 79.4,
-      "resets_at": "2026-12-17T15:00:00.184097+00:00",
+      "resets_at": "2026-12-17T14:59:59.514518+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -82,7 +82,7 @@
         "group": "weekly",
         "percent": 80,
         "severity": "warning",
-        "resets_at": "2026-12-17T15:00:00.184097+00:00",
+        "resets_at": "2026-12-17T14:59:59.514518+00:00",
         "scope": null,
         "is_active": true,
         "percent_precise": 79.4
@@ -115,8 +115,8 @@
     "member_dashboard_available": false,
     "usage_credits_settings_path": "/settings/usage",
     "seven_day_breakdown": {
-      "as_of": "2026-12-14T12:59:04.206031+00:00",
-      "window_started_at": "2026-12-10T15:00:00.184097+00:00",
+      "as_of": "2026-12-14T13:59:04.531248+00:00",
+      "window_started_at": "2026-12-10T14:59:59.514518+00:00",
       "rows": [
         {
           "key": "claude_code",
