@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-15T20:21:23.624577+00:00",
+  "scraped_at": "2026-12-16T23:59:11.713618+00:00",
   "weekly_utilization_pct": 84.0,
-  "weekly_resets_at": "2026-12-17T15:00:00.231829+00:00",
-  "session_utilization_pct": 2.0,
-  "session_resets_at": "2026-12-15T20:40:00.231806+00:00",
+  "weekly_resets_at": "2026-12-17T15:00:00+00:00",
+  "session_utilization_pct": 0.0,
+  "session_resets_at": null,
   "raw": {
     "five_hour": {
-      "utilization": 2.0,
-      "utilization_precise": 1.2,
-      "resets_at": "2026-12-15T20:40:00.231806+00:00",
+      "utilization": 0.0,
+      "utilization_precise": 0.0,
+      "resets_at": null,
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -16,8 +16,8 @@
     },
     "seven_day": {
       "utilization": 84.0,
-      "utilization_precise": 83.7,
-      "resets_at": "2026-12-17T15:00:00.231829+00:00",
+      "utilization_precise": 83.9,
+      "resets_at": "2026-12-17T15:00:00+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -70,22 +70,22 @@
       {
         "kind": "session",
         "group": "session",
-        "percent": 2,
+        "percent": 0,
         "severity": "normal",
-        "resets_at": "2026-12-15T20:40:00.231806+00:00",
+        "resets_at": null,
         "scope": null,
         "is_active": false,
-        "percent_precise": 1.2
+        "percent_precise": 0.0
       },
       {
         "kind": "weekly_all",
         "group": "weekly",
         "percent": 84,
         "severity": "warning",
-        "resets_at": "2026-12-17T15:00:00.231829+00:00",
+        "resets_at": "2026-12-17T15:00:00+00:00",
         "scope": null,
         "is_active": true,
-        "percent_precise": 83.7
+        "percent_precise": 83.9
       }
     ],
     "meter": {
@@ -110,13 +110,14 @@
       "disclaimer": "Usage credits cover you when you hit your plan limits. [Learn more](https://support.claude.com/articles/12429409)",
       "can_purchase_credits": true,
       "can_toggle": true,
-      "spent": null
+      "spent": null,
+      "newest_in_app_pack": null
     },
     "member_dashboard_available": false,
     "usage_credits_settings_path": "/settings/usage",
     "seven_day_breakdown": {
-      "as_of": "2026-12-15T20:21:24.254924+00:00",
-      "window_started_at": "2026-12-10T15:00:00.231829+00:00",
+      "as_of": "2026-12-16T23:59:12.388686+00:00",
+      "window_started_at": "2026-12-10T15:00:00+00:00",
       "rows": [
         {
           "key": "claude_code",
