@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-18T10:59:01.887400+00:00",
+  "scraped_at": "2026-12-18T11:59:02.579490+00:00",
   "weekly_utilization_pct": 0.0,
   "weekly_resets_at": "2026-12-24T15:00:00+00:00",
   "session_utilization_pct": 0.0,
-  "session_resets_at": null,
+  "session_resets_at": "2026-12-18T16:20:00+00:00",
   "raw": {
     "five_hour": {
       "utilization": 0.0,
       "utilization_precise": 0.0,
-      "resets_at": null,
+      "resets_at": "2026-12-18T16:20:00+00:00",
       "limit_dollars": null,
       "used_dollars": null,
       "remaining_dollars": null,
@@ -72,7 +72,7 @@
         "group": "session",
         "percent": 0,
         "severity": "normal",
-        "resets_at": null,
+        "resets_at": "2026-12-18T16:20:00+00:00",
         "scope": null,
         "is_active": true,
         "percent_precise": 0.0
