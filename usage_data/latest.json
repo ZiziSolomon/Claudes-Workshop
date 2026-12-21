@@ -1,13 +1,13 @@
 {
-  "scraped_at": "2026-12-21T10:59:02.270961+00:00",
-  "weekly_utilization_pct": 22.0,
+  "scraped_at": "2026-12-21T11:59:02.794905+00:00",
+  "weekly_utilization_pct": 26.0,
   "weekly_resets_at": "2026-12-24T15:00:00+00:00",
-  "session_utilization_pct": 6.0,
+  "session_utilization_pct": 31.0,
   "session_resets_at": "2026-12-21T15:30:00+00:00",
   "raw": {
     "five_hour": {
-      "utilization": 6.0,
-      "utilization_precise": 5.2,
+      "utilization": 31.0,
+      "utilization_precise": 30.5,
       "resets_at": "2026-12-21T15:30:00+00:00",
       "limit_dollars": null,
       "used_dollars": null,
@@ -15,8 +15,8 @@
       "locked_reason": null
     },
     "seven_day": {
-      "utilization": 22.0,
-      "utilization_precise": 21.8,
+      "utilization": 26.0,
+      "utilization_precise": 25.1,
       "resets_at": "2026-12-24T15:00:00+00:00",
       "limit_dollars": null,
       "used_dollars": null,
@@ -70,22 +70,22 @@
       {
         "kind": "session",
         "group": "session",
-        "percent": 6,
+        "percent": 31,
         "severity": "normal",
         "resets_at": "2026-12-21T15:30:00+00:00",
         "scope": null,
-        "is_active": false,
-        "percent_precise": 5.2
+        "is_active": true,
+        "percent_precise": 30.5
       },
       {
         "kind": "weekly_all",
         "group": "weekly",
-        "percent": 22,
+        "percent": 26,
         "severity": "normal",
         "resets_at": "2026-12-24T15:00:00+00:00",
         "scope": null,
-        "is_active": true,
-        "percent_precise": 21.8
+        "is_active": false,
+        "percent_precise": 25.1
       }
     ],
     "meter": {
@@ -116,19 +116,19 @@
     "member_dashboard_available": false,
     "usage_credits_settings_path": "/settings/usage",
     "seven_day_breakdown": {
-      "as_of": "2026-12-21T10:59:03.027232+00:00",
+      "as_of": "2026-12-21T11:59:03.625986+00:00",
       "window_started_at": "2026-12-17T15:00:00+00:00",
       "rows": [
         {
           "key": "claude_code",
           "display_name": "Claude Code",
-          "percent": 36,
-          "percent_of_limit": 8
+          "percent": 45,
+          "percent_of_limit": 12
         },
         {
           "key": "chat",
           "display_name": "Chats",
-          "percent": 64,
+          "percent": 55,
           "percent_of_limit": 14
         },
         {
