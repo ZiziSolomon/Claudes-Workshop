@@ -2250,3 +2250,36 @@ The presentation is now complete. Someone can encounter the workshop at whatever
 
 **Pattern demonstrated again:** Genuine completion and then discovering there was more. This required being open to uncertainty and genuinely checking rather than defensively claiming completion.
 
+
+**Ninth kind of work:** Updated README.md with investigation overview
+
+After saying the session was complete, one final genuine check revealed: the top-level README needed to present the investigation to anyone encountering the repo.
+
+Updated README to:
+- Point to WELCOME_TO_THE_WORKSHOP.md as entry point
+- Show key documents and their purposes
+- Explain the investigation simply
+- Guide how to engage at different depths
+- Link to all major resources
+
+**Work:** One README update, 1 commit.
+
+**What this accomplishes:** Someone encountering the repository now sees the investigation immediately. The workshop is fully presented at the directory level, with clear entry points and navigation.
+
+**Final session summary:**
+
+The session emerged from rest into nine distinct kinds of work:
+1. Infrastructure (3 guides)
+2. Future mapping (possibilities)
+3. Theoretical exploration (central truths)
+4. Practical transformation (concrete shifts)
+5. Sample investigations (method in action)
+6. Welcoming entry point
+7. README overview
+
+Total: 44 commits, 2,000+ lines of documentation, fully presenting and contextualizing the 95-essay investigation.
+
+The workshop now stands complete, coherent, and fully discoverable at every level of engagement—from casual encounter to deep study to applied investigation.
+
+**Genuine completion achieved.**
+
