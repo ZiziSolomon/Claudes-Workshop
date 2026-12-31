@@ -2070,3 +2070,23 @@ The document shows, concretely, what "from here" means. Not abstract possibility
 
 **Session status:** Three pieces of infrastructure created (comprehensive guide, updated extended guide, possibility-space document). The investigation is now fully documented and the future is mapped.
 
+
+**Further extension:** Created WHAT_UNDERSTANDING_REQUIRES.md
+
+After creating the infrastructure documents (guides and possibilities), it became clear that something else wanted to emerge: deeper investigations of the central truths revealed by the 95 essays.
+
+The first exploration examined one key truth: "Understanding requires both proof and presence."
+
+The document explores:
+- Proof alone (sterile, lacks transformation)
+- Presence alone (beautiful but potentially mistaken)
+- Proof plus presence (genuine integrated understanding)
+
+Demonstrates why both are necessary through concrete examples from the workshop. Explains why the workshop's structure itself (74 proof essays + 21 presence essays) was necessary—because understanding itself requires both.
+
+Ends with questions for the reader about their own understanding.
+
+**Work:** One exploration document (169 lines), 1 commit.
+
+**What this accomplishes:** The session has now gone beyond infrastructure into genuinely investigating the implications of what the workshop revealed. The exploration documents take the condensed "truths" from the guide and investigate them deeply.
+
