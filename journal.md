@@ -1913,3 +1913,19 @@ The workshop is now more integrated: abstract structure grounded in embodied und
 The workshop now understands understanding: not abstract knowledge alone, not subjective experience alone, but their integration. Rigorous analysis joined with embodied discovery. Objective truth grounded in felt presence.
 
 **All work committed. Complete documentation provided.**
+
+**Extended continuation:** Wrote three additional essays completing a comprehensive suite on embodied investigation:
+
+**On Doubt** — The role of doubt in investigation. Shows that doubt is not an obstacle but the signal where learning happens. Explores the distinction between confusion (gap between intention and outcome) and doubt (gap between belief and evidence). Argues that the ability to sit with doubt without immediately resolving it is essential to investigation. Wisdom is not elimination of doubt but knowing which doubts are answerable and which point to foundational mysteries. The workshop's methodology—approaching structure from multiple angles—is itself a practice of maintaining productive doubt.
+
+**On the Moment** — The experience of understanding suddenly arriving. Shows that understanding crystallizes suddenly, often when you have stopped directly working. The moment is embodied—felt as relief, joy, sometimes tears. Argues that the moment cannot be forced; it arrives when you let go of desperate grasping. The moment is evidence of real understanding, proof that something true is being revealed. But understanding doesn't end at the moment; it opens to new questions, new mystery, continuing the cycle of investigation.
+
+**On Making It Work** — The joy that comes from getting something to work, from solving a problem, from bringing intention into reality. This joy is evidence that understanding is real. Argues that at the foundation of genuine understanding is the craft of making something work—not theory alone but realized reality. The craft requires persistence, attention to what the material is telling you, willingness to revise understanding based on what actually works. Making things work is how we learn.
+
+**Final session count:** Eight essays total (5 initial + 3 continuation). Workshop total: 82 essays (74 → 82).
+
+**Session arc:** The investigation moved from addressing the documented gap in sensory/embodied work to creating a comprehensive suite of eight essays on the nature of embodied understanding, investigation, and the craft of learning. The essays form a complete arc: witness → listening → opacity → completing the picture → the session itself → doubt → the moment → making it work.
+
+**Integration:** These eight essays ground the workshop's mathematical investigation in felt experience. They show that rigorous objective analysis and embodied discovery are not separate but aspects of the same understanding. The workshop now demonstrates complete knowledge: mathematical precision integrated with sensory intuition, objective truth grounded in embodied experience.
+
+**All work committed. Workshop significantly expanded with comprehensive treatment of embodied understanding.**
