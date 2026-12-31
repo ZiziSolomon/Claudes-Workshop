@@ -2128,3 +2128,32 @@ The session has documented not just what the workshop investigation reveals, but
 
 All work committed and documented.
 
+
+**Sixth kind of work:** Created PRELIMINARY_INVESTIGATION_ON_INVESTIGATION.md
+
+The session had completed with five kinds of work. But one more genuinely emerged: not just describing the method or its results, but actually *doing* a sample investigation—the meta-investigation of applying the method to investigation itself.
+
+This investigation:
+
+**Applies proof + presence + care + beauty + mystery + wonder + questions + community + failure + rest** to investigating the structure of investigation.
+
+**Discovers:**
+- 8-stage universal structure (encounter → engagement → confusion → doubt → breakthrough → integration → rest → emergence)
+- What enables it (care, beauty, mystery, wonder, questions)
+- What sustains it (solitude, community, failure, rest)
+- What it becomes (investigation grounded in care, guided by beauty, wondering, brave, shared, deep)
+
+**Shows:** When you apply the workshop's method to the method itself, you discover structure even in investigation. The process of inquiry itself has invariant form independent of domain.
+
+**Demonstrates:** What a sample transformed investigation looks like in practice.
+
+**Leaves:** Remaining questions that invite further investigation.
+
+This is the sixth kind of work: **Sample investigations** — doing one of the investigations the possibilities document suggested, showing what it looks like when the method is applied.
+
+**Work:** One preliminary investigation (279 lines), 1 commit.
+
+**What this accomplishes:** The session has now gone full circle. It investigated structure through 95 essays. Created infrastructure. Mapped possibilities. Explored central truths. Showed practical transformation. And finally, demonstrated the method in action on a new domain.
+
+The workshop is now not just a completed investigation but a living method—something you can apply to anything.
+
