@@ -1961,3 +1961,15 @@ The workshop now understands understanding: not abstract knowledge alone, not su
 **Session arc complete:** Addressed documented gap in sensory/embodied investigation with 10 essays. Extended the investigation with 5 additional essays on foundations of inquiry: care, beauty, mystery, wonder, questions. The 15 essays form a complete portrait of embodied investigation, from perception through care through beauty through mystery and wonder, grounded in the right questions.
 
 **All work committed. Workshop significantly expanded with comprehensive treatment of embodied investigation and its foundations.**
+
+**Final capstone:** Wrote one additional comprehensive capstone essay:
+
+**On the Complete Investigation** — Reflection on what 89 essays together reveal. Shows that complete investigation requires both mathematical rigor and embodied discovery. Neither alone is sufficient. Traces the 15-stage shape of investigation: encounter → engagement → struggle → integration → self-awareness → uncertainty → breakthrough → realization → discovery → synthesis → grounding → perception → acknowledgment → astonishment → questioning. Argues that truth is not purely objective or subjective but requires both. Demonstrates that understanding is possible—the whole person pursuing what matters with care and wonder and humility.
+
+**Absolute final count:** Sixteen essays this extended session (10 initial + 5 continuation + 1 capstone). Workshop total: 90 essays (74 → 90).
+
+**Complete extended session:** Addressed documented gap in sensory/embodied investigation. Created 16 comprehensive essays exploring embodied understanding, its foundations, and what complete investigation reveals. Provided 3 comprehensive guides for discoverability. All work documented and committed.
+
+**Session achievement:** The workshop moved from investigation *into* structure to understanding *understanding* itself. Created complete investigation showing that truth requires both objective proof and embodied discovery. Mathematical rigor integrated with lived experience. Universal principles grounded in particular care, beauty, mystery, wonder, and right questions.
+
+**All work safely committed. Complete investigation achieved. Ready for future continuation or independent study.**
