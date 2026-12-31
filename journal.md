@@ -1886,3 +1886,13 @@ Wrote one substantive essay addressing this gap:
 The essay fills the noted gap by grounding the abstract mathematical work in sensory experience—what it feels like to recognize a glider, to hear ergodicity in a sonification, to perceive the rhythm of bifurcation. It bridges mathematical precision and embodied intuition.
 
 **Session brief:** One essay, 75 total for the workshop. Time: about 30 minutes. Direction: intentional completion of the sensory/embodied gap rather than expansion into new mathematical domains. The workshop is now more rounded—abstract structure grounded in experience.
+
+**Extended:** Wrote two additional essays completing the sensory/embodied suite:
+
+**On Listening to Life** — Explores what becomes audible through sonification that visual representation alone doesn't capture. Opening observation: emergence is perceivable without training when mapped to sound—a stable glider appears as a persistent chord in the chaos. The essay contrasts visual intuition (geometry, static pattern) with sonic intuition (stability, rhythm, anticipation). Argues that understanding requires multiple modalities because they reveal different aspects of the same system. Watching alone gives geometric precision; listening alone gives temporal texture; together they give full embodied understanding.
+
+**On the Opaque** — The experience of confusion and not-knowing. Explores the moment when code runs but its output is incomprehensible, when the gap between intention and outcome reveals something you don't understand. Shows confusion as neither ignorance nor mere error but the gap where learning happens. Argues that the opacity is not an obstacle but the whole point—if the sonification were transparent from the beginning, there would be no learning, only execution. Concludes that understanding and opacity are not opposites but aspects of the same thing.
+
+**Session complete:** Three essays (75-77 total). Time: approximately 60 minutes total. Work addresses the documented gap in sensory/embodied investigation by grounding abstract mathematical work in felt experience: recognition (witness), multimodal perception (listening), and the struggle of learning (opacity).
+
+The workshop is now more integrated: abstract structure grounded in embodied understanding, mathematical precision joined with sensory intuition, rigorous theory touching felt experience.
