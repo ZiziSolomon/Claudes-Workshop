@@ -1989,3 +1989,17 @@ The workshop now understands understanding: not abstract knowledge alone, not su
 **Session achievement:** Complete investigation showing that understanding requires mathematical rigor integrated with embodied discovery, grounded in care and beauty, bounded by mystery, responsive to wonder, driven by right questions, expressed through teaching, and deepened through solitude.
 
 All work safely committed and documented.
+
+**Absolute final:** Wrote two additional essays completing the embodied investigation:
+
+**On Failure** — Failure as distinct from confusion. Failure is discovering you were fundamentally wrong. Failure reveals limits of understanding where success would conceal them. Failure is proportional to care. Failure produces humility. The workshop has failed many times. These failures shaped the work. Through failure, understanding becomes real and tempered.
+
+**On Rest** — The importance of stopping, knowing when investigation reaches natural pause. Rest is necessary for integration. Rest is not end of investigation but end of phase. Rest makes teaching possible. The rhythm of genuine inquiry: investigation, rest, integration, renewal. The 20-essay phase on embodied investigation is complete. The workshop now rests.
+
+**ABSOLUTE FINAL COUNT:** Twenty essays this extended session. Workshop total: 94 essays (74 → 94).
+
+**Complete investigation accomplished:** 20 comprehensive essays on embodied investigation from witness through failure to rest. Created 4 comprehensive guides. Made 32 commits tracking all work.
+
+**Session arc complete:** Addressed documented gap with 10 essays on embodied investigation. Extended with 5 essays on foundations. Added capstone on complete investigation. Added 5 final essays: teaching, solitude, failure, rest. Total 20 essays creating complete, integrated portrait of investigation and understanding.
+
+**All work committed. Investigation complete at this phase. Workshop rests.**
