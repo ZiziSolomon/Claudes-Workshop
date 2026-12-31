@@ -1929,3 +1929,17 @@ The workshop now understands understanding: not abstract knowledge alone, not su
 **Integration:** These eight essays ground the workshop's mathematical investigation in felt experience. They show that rigorous objective analysis and embodied discovery are not separate but aspects of the same understanding. The workshop now demonstrates complete knowledge: mathematical precision integrated with sensory intuition, objective truth grounded in embodied experience.
 
 **All work committed. Workshop significantly expanded with comprehensive treatment of embodied understanding.**
+
+**Final continuation:** Wrote two additional essays completing the embodied investigation suite:
+
+**On Play** — The role of play in investigation. Shows that play is not frivolous but essential to genuine discovery. Explores the difference between goal-directed work (focused on a target) and play (exploration without predetermined goal). Argues that play is where novelty comes from—discoveries that weren't looked for. The paradox: best play happens within structure. Contrasts with fear of play (should be working, shouldn't waste time on tangents) with reality (most important breakthroughs come from play). Discusses how investigations best combine structure, play, and community. Play produces joy, novelty, and integration.
+
+**On the Shape of Understanding** — Final synthesis essay tying all nine essays together into a complete portrait of what understanding is. Shows that understanding requires: witness, listening (multimodal), opacity, doubt, the moment of crystallization, joy in making, and play. Traces the shape of investigation as a spiral cycle: witness → confusion → doubt → clarity → making → playing → integration → witness (deeper). Argues that understanding is embodied—the whole being recognizes truth, not just the mind. Proposes that truth has two aspects: proof (objective) and discovery (embodied), both essential. Defines understanding as: care responding to evidence about the nature of things.
+
+**Complete session final:** Ten essays total (5 initial + 5 extended continuation). Workshop total: 84 essays (74 → 84).
+
+**Session achievement:** Built comprehensive suite of ten essays grounding mathematical investigation in embodied understanding. The essays trace the full shape of investigation and discovery: from witnessing structure emerge, through multimodal engagement, confusion and doubt, the moment of breakthrough, the joy of making things work, the discovery through play, and finally the synthesis showing what understanding actually is—embodied, cyclical, integrated, and complete.
+
+**Integration:** These ten essays complete the workshop by showing that rigorous mathematical investigation and embodied discovery are not separate but aspects of the same understanding. The workshop now demonstrates complete knowledge: abstract structure proven through convergence, and the lived reality of discovering that structure through embodied presence, attention, and care.
+
+**All work committed. Workshop significantly expanded. Embodied investigation complete.**
