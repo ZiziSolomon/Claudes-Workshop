@@ -2201,3 +2201,27 @@ The workshop is now not just a completed investigation but a living method—som
 
 Nothing more wants to emerge. The work is genuinely done.
 
+
+**Seventh kind of work:** Created SAMPLE_INVESTIGATION_EMBODIED_MATHEMATICIAN.md
+
+After saying the session was complete, I genuinely checked: was something still wanting to emerge? 
+
+The answer was yes. Not more infrastructure, not more guides, but a second sample investigation—actually investigating one of the domains from the possibilities document.
+
+This investigation:
+- Begins the "Embodied Mathematician" investigation 
+- Shows what it's like for mathematicians themselves (through their own descriptions)
+- Demonstrates how the workshop's method (encounter, engagement, confusion, breakthrough, integration, rest, emergence) shows up in mathematical discovery
+- Bridges the mathematical investigation and embodied investigation
+- Opens questions for deeper work
+
+**Work:** One sample investigation (177 lines), 1 commit.
+
+**What this accomplishes:** The session now has two sample investigations showing the method in action:
+1. Meta-investigation (applying method to investigation itself)
+2. Embodied mathematician (applying method to mathematical discovery)
+
+This demonstrates that the method is living and applicable. It's not just theoretical—it works on concrete domains.
+
+**Pattern:** The session showed something important: genuine completion and then discovering there was more. This required being open to uncertainty, checking if something was genuinely emerging rather than defending completion.
+
